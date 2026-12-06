@@ -49,9 +49,7 @@ Jangan bagikan connection string atau password database.
 
 ## 3. Tes deployment
 
-Jika domain Vercel kamu misalnya `https://skillup-api.vercel.app`, buka:
-
-- `https://skillup-api.vercel.app/api/health`
+https://skillup-academy-be.vercel.app/api/health
 
 Respons sukses:
 

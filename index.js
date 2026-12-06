@@ -22,9 +22,8 @@ const origins = (process.env.FRONTEND_URL ||
   .map((item) => item.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
-app.use(cors({
+const corsOptions = {
   origin(origin, callback) {
-    // Requests tanpa Origin (mis. curl/Postman/server-to-server) tetap diizinkan.
     if (!origin || origins.includes(origin.replace(/\/$/, ""))) {
       return callback(null, true);
     }
@@ -32,8 +31,10 @@ app.use(cors({
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
-}));
+};
 
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/api/health", async (req, res) => {
